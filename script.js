@@ -1,47 +1,30 @@
 let produtos = [];
-let soma = 0;
 
 for (let i = 0; i < 5; i++) {
-    let nome;
+    let nome = prompt("Digite o nome do produto");
 
-    while (true) {
-        nome = prompt("Insira o nome do produto [" + (i + 1) + "]:");
-
-        if (!nome || nome.trim() == "") {
-            alert("Nome não reconhecido");
-        } else {
-            break;
-        }
-    }
-
-    let preco;
-
-    while (true) {
-        preco = Number(prompt("Digite o preço do produto [" + (i + 1) + "]:"));
-
-        if (isNaN(preco) || preco <= 0) {
-            alert("O preço digitado não é válido");
-        } else {
-            break;
-        }
-    }
+    let preco = Number(prompt("Valor do produto"));
 
     produtos[i] = {
         nomeProduto: nome,
         precoProduto: preco
     };
-
-    soma += preco;
 }
 
-let mensagem = "=== PRODUTOS ===\n\n";
+let maisCaro = produtos[0];
+let maisBarato = produtos[0];
 
-for (let i = 0; i < produtos.length; i++) {
-    mensagem += "Produto: " + produtos[i].nomeProduto + "\n";
-    mensagem += "Preço: R$ " + produtos[i].precoProduto.toFixed(2) + "\n";
-    mensagem += "-------------------\n";
+for (let i = 1; i < produtos.length; i++) {
+    if (produtos[i].precoProduto > maisCaro.precoProduto) {
+        maisCaro = produtos[i];
+    }
+
+    if (produtos[i].precoProduto < maisBarato.precoProduto) {
+        maisBarato = produtos[i];
+    }
 }
 
-mensagem += "\nTOTAL DA COMPRA: R$ " + soma.toFixed(2);
+let mensagem = "Maior preço:: " + maisCaro.nomeProduto + " - R$ " + maisCaro.precoProduto + "\n";
+mensagem += "Menor preço: " + maisBarato.nomeProduto + " - R$ " + maisBarato.precoProduto;
 
 alert(mensagem);
