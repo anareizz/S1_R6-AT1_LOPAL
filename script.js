@@ -1,56 +1,47 @@
-let personagens = {};
+let produtos = [];
+let soma = 0;
 
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 5; i++) {
     let nome;
 
     while (true) {
-        nome = prompt("Digite o nome do personagem[" + (i + 1) + "]:");
+        nome = prompt("Insira o nome do produto [" + (i + 1) + "]:");
 
-        if (nome.trim() == "") {
-            alert("Nome inválido!");
+        if (!nome || nome.trim() == "") {
+            alert("Nome não reconhecido");
         } else {
             break;
         }
     }
 
-    let obra;
+    let preco;
 
     while (true) {
-        obra = prompt("Informe o nome do conteúdo (filme/série/jogo)[" + (i + 1) + "]:");
+        preco = Number(prompt("Digite o preço do produto [" + (i + 1) + "]:"));
 
-        if (obra.trim() == "") {
-            alert("Conteúdo inválida!");
+        if (isNaN(preco) || preco <= 0) {
+            alert("O preço digitado não é válido");
         } else {
             break;
         }
     }
 
-    let tipo;
-
-    while (true) {
-        tipo = prompt("Defina o tipo da obra desejada (filme, série ou jogo)[" + (i + 1) + "]:");
-
-        if (tipo.trim() == "") {
-            alert("Tipo inválido!");
-        } else {
-            break;
-        }
-    }
-
-    personagens[i] = {
-        nomePersonagem: nome,
-        obraPersonagem: obra,
-        tipoPersonagem: tipo
+    produtos[i] = {
+        nomeProduto: nome,
+        precoProduto: preco
     };
+
+    soma += preco;
 }
 
-let mensagem = "=== PERSONAGENS ===\n\n";
+let mensagem = "=== PRODUTOS ===\n\n";
 
-for (let i = 0; i < 3; i++) {
-    mensagem += "Personagem: " + personagens[i].nomePersonagem + "\n";
-    mensagem += "Obra: " + personagens[i].obraPersonagem + "\n";
-    mensagem += "Tipo: " + personagens[i].tipoPersonagem + "\n";
-    mensagem += "---------------------\n";
+for (let i = 0; i < produtos.length; i++) {
+    mensagem += "Produto: " + produtos[i].nomeProduto + "\n";
+    mensagem += "Preço: R$ " + produtos[i].precoProduto.toFixed(2) + "\n";
+    mensagem += "-------------------\n";
 }
+
+mensagem += "\nTOTAL DA COMPRA: R$ " + soma.toFixed(2);
 
 alert(mensagem);
