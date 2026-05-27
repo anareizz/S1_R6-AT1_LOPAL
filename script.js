@@ -1,46 +1,42 @@
-let produtos = [];
-let soma = 0;
+let personagem = {};
 
-for (let i = 0; i < 5; i++) {
-    let nome;
+while (true) {
+    personagem.nome = prompt("Informe o nome do personagem:");
 
-    while (true) {
-        nome = prompt("coloque o nome do produto [" + (i + 1) + "]:");
-
-        if (!nome || nome.trim() == "") {
-            alert("Nome não reconhecido");
-        } else {
-            break;
-        }
+    if (!personagem.nome || personagem.nome.trim() === "") {
+        alert("Nome incorreto!");
+    } else {
+        break;
     }
-
-    let preco;
-
-    while (true) {
-        preco = Number(prompt("Informe o preço do produto [" + (i + 1) + "]:"));
-
-        if (isNaN(preco) || preco <= 0) {
-            alert("Preço não reconhecido");
-        } else {
-            break;
-        }
-    }
-
-    produtos[i] = {
-        nomeProduto: nome,
-        precoProduto: preco
-    };
-
-    soma += preco;
-}
-let mensagem = "=== PRODUTOS ===\n\n";
-
-for (let i = 0; i < produtos.length; i++) {
-    mensagem += "Produto: " + produtos[i].nomeProduto + "\n";
-    mensagem += "Preço: R$ " + produtos[i].precoProduto.toFixed(2) + "\n";
-    mensagem += "-------------------\n";
 }
 
-mensagem += "\nTOTAL: R$ " + soma.toFixed(2);
+while (true) {
+    personagem.obra = prompt("Informe o nome da obra:");
+
+    if (!personagem.obra || personagem.obra.trim() === "") {
+        alert("Obra não encontrada");
+    } else {
+        break;
+    }
+}
+
+while (true) {
+    personagem.tipo = prompt("Selecione o tipo da obra (filme, série ou jogo):");
+
+    if (!personagem.tipo || personagem.tipo.trim() === "") {
+        alert("Tipo não reconhecido!");
+    } else {
+        break;
+    }
+}
+
+let mensagem = "=== PERSONAGEM ===\n\n";
+
+mensagem += "Nome: " + personagem.nome + "\n";
+mensagem += "Obra: " + personagem.obra + "\n";
+mensagem += "Tipo: " + personagem.tipo + "\n\n";
+
+mensagem += personagem.nome + " é um personagem da " +
+personagem.tipo + " \"" + personagem.obra + "\".";
 
 alert(mensagem);
