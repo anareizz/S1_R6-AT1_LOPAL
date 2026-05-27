@@ -1,42 +1,23 @@
-let personagem = {};
+let numeros = [];
 
-while (true) {
-    personagem.nome = prompt("Informe o nome do personagem:");
+for (let i = 0; i < 5; i++) {
+    while (true) {
+        let valor = Number(prompt("Informe o número [" + (i + 1) + "]:"));
 
-    if (!personagem.nome || personagem.nome.trim() === "") {
-        alert("Nome incorreto!");
-    } else {
-        break;
+
+        if (isNaN(valor)) {
+            alert("Valor inválido!");
+        } else {
+            numeros[i] = valor;
+            break;
+        }
     }
 }
 
-while (true) {
-    personagem.obra = prompt("Informe o nome da obra:");
+let mensagem = "=== NÚMEROS DIGITADOS ===\n\n";
 
-    if (!personagem.obra || personagem.obra.trim() === "") {
-        alert("Obra não encontrada");
-    } else {
-        break;
-    }
+for (let i = 0; i < numeros.length; i++) {
+    mensagem += "Posição " + i + ": " + numeros[i] + "\n";
 }
-
-while (true) {
-    personagem.tipo = prompt("Selecione o tipo da obra (filme, série ou jogo):");
-
-    if (!personagem.tipo || personagem.tipo.trim() === "") {
-        alert("Tipo não reconhecido!");
-    } else {
-        break;
-    }
-}
-
-let mensagem = "=== PERSONAGEM ===\n\n";
-
-mensagem += "Nome: " + personagem.nome + "\n";
-mensagem += "Obra: " + personagem.obra + "\n";
-mensagem += "Tipo: " + personagem.tipo + "\n\n";
-
-mensagem += personagem.nome + " é um personagem da " +
-personagem.tipo + " \"" + personagem.obra + "\".";
 
 alert(mensagem);
