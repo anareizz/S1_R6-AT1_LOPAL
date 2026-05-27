@@ -10,19 +10,20 @@ while (true) {
     }
 }
 
+
 while (true) {
-    personagem.obra = prompt("Informe o nome da obra:");
+    personagem.obra = prompt("Insira o nome da obra:");
 
     if (!personagem.obra || personagem.obra.trim() === "") {
-        alert("Obra não encontrada");
+        alert("Essa obra não é permitida!");
     } else {
         break;
     }
 }
 
-while (true) {
-    personagem.tipo = prompt("Selecione o tipo da obra (filme, série ou jogo):");
 
+while (true) {
+    personagem.tipo = prompt("Informe o tipo (filme, série ou jogo):");
     if (!personagem.tipo || personagem.tipo.trim() === "") {
         alert("Tipo não reconhecido!");
     } else {
@@ -30,13 +31,9 @@ while (true) {
     }
 }
 
+
 let mensagem = "=== PERSONAGEM ===\n\n";
 
 mensagem += "Nome: " + personagem.nome + "\n";
 mensagem += "Obra: " + personagem.obra + "\n";
 mensagem += "Tipo: " + personagem.tipo + "\n\n";
-
-mensagem += personagem.nome + " é um personagem da " +
-personagem.tipo + " \"" + personagem.obra + "\".";
-
-alert(mensagem);
