@@ -5,8 +5,7 @@ for (let i = 0; i < 5; i++) {
     let preco;
 
     while (true) {
-        nome = prompt(`Insira o nome do produto [${i + 1}]:`);
-
+        nome = prompt(`Digite o nome do produto [${i + 1}]:`);
         if (!nome || nome.trim() === "") {
             alert("nome inválido!");
         } else {
@@ -15,7 +14,8 @@ for (let i = 0; i < 5; i++) {
     }
 
     while (true) {
-        preco = Number(prompt(`Insira o preço do produto [${i + 1}]:`));
+        preco = Number(prompt(`Digite o preço do produto [${i + 1}]:`));
+
         if (isNaN(preco) || preco <= 0) {
             alert("Preço inválido!");
         } else {
@@ -46,6 +46,7 @@ let mensagem = "=== RESULTADO ===\n\n";
 
 mensagem += "produto mais caro:\n";
 mensagem += `${maisCaro.nomeProduto} - R$ ${maisCaro.precoProduto.toFixed(2)}\n\n`;
+
 mensagem += "produto mais barato:\n";
 mensagem += `${maisBarato.nomeProduto} - R$ ${maisBarato.precoProduto.toFixed(2)}`;
 
